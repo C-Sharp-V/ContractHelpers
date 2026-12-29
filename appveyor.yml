@@ -17,6 +17,19 @@ image: Visual Studio 2026
 # scripts that are called at very beginning, before repo cloning
 init:
   - git config --global core.autocrlf true
+  # Experiment, not to be merged: print the Windows version and check the TLS connection to the Stryker dashboard, then stop the build.
+  - ps: 'Write-Host "OS Build: $((Get-CimInstance Win32_OperatingSystem).Caption) $((Get-CimInstance Win32_OperatingSystem).BuildNumber)"'
+  - ps: 'Write-Host "Cloud: $((Get-ItemProperty "HKLM:\Software\AppVeyor\Build Agent").Mode)"'
+  - pwsh: |
+      foreach ($Site in 'https://www.nuget.org', 'https://dashboard.stryker-mutator.io') {
+        try {
+          $Response = Invoke-WebRequest $Site -UseBasicParsing -TimeoutSec 30
+          Write-Host "$Site : connected, status $($Response.StatusCode)"
+        } catch {
+          Write-Host "$Site : $($_.Exception.Message) $($_.Exception.InnerException.Message)"
+        }
+      }
+  - ps: Exit-AppveyorBuild
 
 environment:
   codecov_uploader_version: 0.8.0
