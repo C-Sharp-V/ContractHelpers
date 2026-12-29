@@ -145,7 +145,7 @@ internal class ProofSourceTest
     [TestCase("Proof.Succeeds(array.Length)", "CS1503")]
     [TestCase("Proof.IsNew(array.Length)", "CS0452")]
     [TestCase("Proof.ModifiesOnly(1, 2, 3, 4, 5, 6, 7, 8, 9)", "CS1501")]
-    [TestCase("array.Length.Content.Any()", "CS9286")]
+    [TestCase("array.Length.Content.Any()", "CS1061")]
     public void TestInvalidConditions(string condition, string expectedError)
     {
         List<string> ExpectedList = [expectedError];

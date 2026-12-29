@@ -33,7 +33,7 @@ if errorlevel 1 goto error_tests_failed
 
 %REPORTGENERATOR_EXE% -reports:%RESULTFILEPATH% -targetdir:.\CoverageReports -reporttypes:Html;TextSummary "-assemblyfilters:+CSharpV.%PROJECTNAME%" "-filefilters:-*.g.cs"
 
-dotnet stryker --project "%PROJECTNAME%.csproj" --test-project ".\Test\%TESTPROJECTNAME%\%TESTPROJECTNAME%.csproj" --config-file ".\Test\%TESTPROJECTNAME%\stryker-config.json" --configuration:%CONFIGURATION% --output ".\Test\%TESTPROJECTNAME%" --reporter "html" --reporter "progress" --reporter "json"
+dotnet stryker --project "%PROJECTNAME%.csproj" --test-project ".\Test\%TESTPROJECTNAME%\%TESTPROJECTNAME%.csproj" --config-file ".\Test\%TESTPROJECTNAME%\stryker-config.json" --configuration:%CONFIGURATION% --output ".\Test\%TESTPROJECTNAME%" --reporter "html" --reporter "progress" --reporter "json" --reporter "dashboard" --dashboard-api-key "%CSHARPV_CONTRACTHELPER_STRYKER_TOKEN%" --version master
 if exist .\Test\%TESTPROJECTNAME%\.gitignore del .\Test\%TESTPROJECTNAME%\.gitignore
 
 echo.

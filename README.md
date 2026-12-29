@@ -1,5 +1,11 @@
 # C#V Contract Helpers
 
+[![Build status](https://ci.appveyor.com/api/projects/status/p7su87xecj01tb2a?svg=true)](https://ci.appveyor.com/project/dlebansais/contracthelpers)
+[![codecov](https://codecov.io/gh/C-Sharp-V/ContractHelpers/graph/badge.svg?token=TUkrUaR2UI)](https://codecov.io/gh/C-Sharp-V/ContractHelpers)
+[![CodeFactor](https://www.codefactor.io/repository/github/c-sharp-v/contracthelpers/badge)](https://www.codefactor.io/repository/github/c-sharp-v/contracthelpers)
+[![Mutation testing badge](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2FC-Sharp-V%2FContractHelpers%2Fmaster)](https://dashboard.stryker-mutator.io/reports/github.com/C-Sharp-V/ContractHelpers/master)
+[![NuGet](https://img.shields.io/nuget/v/C-Sharp-V.ContractHelpers.svg)](https://www.nuget.org/packages/C-Sharp-V.ContractHelpers)
+
 Helpers for the conditions of C#V contracts, such as `Proof.IsUnmodified(orders)`, which states that a method doesn't modify a collection.
 
 ```cs
