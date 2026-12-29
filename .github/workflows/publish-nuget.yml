@@ -1,0 +1,29 @@
+# Publishes the packages to the GitHub release, GitHub Packages and nuget.org.
+# To publish: Actions > Publish > Run workflow, on master, once AppVeyor has built the last commit. The workflow takes the packages
+# that AppVeyor built and tested on master. What is already published is skipped: after a failure, use "Re-run failed jobs" to
+# publish the same commit again.
+# The steps are in https://github.com/C-Sharp-V/.github/tree/main/publish, shared by the repositories of the organization.
+# The name of this file is part of the Trusted Publishing policy of nuget.org.
+name: Publish
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish-nuget
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write   # Create the release and its tag.
+      packages: write   # Push to GitHub Packages.
+      statuses: read    # Find the AppVeyor build of the commit.
+      id-token: write   # Request the OIDC token exchanged for a short-lived nuget.org API key.
+    steps:
+      - name: Publish the packages
+        uses: C-Sharp-V/.github/publish@main
